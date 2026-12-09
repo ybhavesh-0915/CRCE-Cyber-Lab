@@ -77,21 +77,17 @@ The project is split into two independent halves:
 
 ## 🎬 Demo video
 
+https://github.com/user-attachments/assets/ab026d81-31a7-410f-9cb8-31ecd11b3693
+
 <div align="center">
 
-<p>
-  <a href="Screenshot/video.mp4" title="Watch the CRCE Cyber Lab demo">
-    <img src="Screenshot/SS2.png" alt="▶ Watch the CRCE Cyber Lab demo" width="860" />
-  </a>
-</p>
-
-**▶️ [Watch the full demo — `Screenshot/video.mp4`](Screenshot/video.mp4)** · ~65 seconds
+**▶️ Prefer the raw file? [Download / open `Screenshot/video.mp4`](Screenshot/video.mp4)** · ~65 seconds
 
 </div>
 
-> GitHub does not play repository-hosted videos inline, so the preview image above links
-> directly to the MP4. Click it to open/play the walkthrough — it covers onboarding,
-> starting a lab, live compose logs, the embedded terminal and teardown.
+> The clip is hosted on GitHub's attachment storage, so it plays inline right here. It
+> covers onboarding, starting a lab, live compose logs, the embedded terminal and teardown.
+> The original MP4 is still committed under `Screenshot/` for offline viewing.
 
 ---
 
@@ -468,8 +464,8 @@ desktop app.
 ### 1 · Clone the repository
 
 ```bash
-git clone https://github.com/ybhavesh-0915/cyber-lab.git
-cd cyber-lab
+git clone https://github.com/ybhavesh-0915/CRCE-Cyber-Lab.git
+cd CRCE-Cyber-Lab
 ```
 
 ### 2 · Start the backend (catalog API + SQLite)
@@ -743,7 +739,7 @@ reachable from the page.
 3. Use conventional commit messages (`feat:`, `fix:`, `docs:` …).
 4. Open a PR describing the change and how you tested it.
 
-Bugs and ideas → [Issues](https://github.com/ybhavesh-0915/cyber-lab/issues).
+Bugs and ideas → [Issues](https://github.com/ybhavesh-0915/CRCE-Cyber-Lab/issues).
 
 ---
 
