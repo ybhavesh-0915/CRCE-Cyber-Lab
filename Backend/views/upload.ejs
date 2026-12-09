@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Upload Lab</title>
+  <%- include('partials/styles') %>
+</head>
+
+<body>
+  <div class="wrap">
+    <h1>📤 Upload Experiment</h1>
+    <p class="sub">Fill in your lab/experiment details — they'll be saved to SQLite. All labs are served as JSON on <b>/</b>.</p>
+
+    <% const v = values || {}; %>
+
+    <% if (msg) { %>
+      <div class="msg <%= ok ? 'ok' : 'err' %>">
+        <%= msg %>
+      </div>
+      <% } %>
+
+        <form method="POST" action="/upload">
+          <label>Title</label>
+          <input name="title" placeholder="e.g. SQL Injection" value="<%= v.title || '' %>" required />
+
+          <label>Description</label>
+          <textarea name="description" placeholder="A brief overview of the experiment" required><%= v.description || '' %></textarea>
+
+          <div class="row">
+            <div>
+              <label>Category</label>
+              <select name="category" required>
+                <% ['Web Security', 'System', 'Network', 'Cryptography', 'Authentication Security', 'Malware Analysis'].forEach(function (c) { %>
+                  <option <%= (v.category || 'Web Security') === c ? 'selected' : '' %>><%= c %></option>
+                <% }); %>
+              </select>
+            </div>
+            <div>
+              <label>Difficulty</label>
+              <select name="difficulty" required>
+                <% ['Beginner', 'Intermediate', 'Advanced'].forEach(function (d) { %>
+                  <option <%= (v.difficulty || 'Beginner') === d ? 'selected' : '' %>><%= d %></option>
+                <% }); %>
+              </select>
+            </div>
+          </div>
+
+          <label>GitHub URL</label>
+          <input name="github_url" placeholder="https://github.com/username/repository" value="<%= v.github_url || '' %>" required />
+
+          <label>GitHub Repo Name</label>
+          <input name="github_repo_name" placeholder="e.g. sql-injection-webjs" value="<%= v.github_repo_name || '' %>" required />
+
+          <label>GitHub Issue URL (users can raise issues here)</label>
+          <input name="github_issue_url" placeholder="https://github.com/username/repository/issues/1" value="<%= v.github_issue_url || '' %>" required />
+
+          <label>Aim (URL)</label>
+          <input name="aim" placeholder="https://raw.githubusercontent.com/username/repository/main/aim.md" value="<%= v.aim || '' %>" required />
+
+          <label>Theory (URL)</label>
+          <input name="theory" placeholder="https://raw.githubusercontent.com/username/repository/main/theory.md" value="<%= v.theory || '' %>" required />
+
+          <label>Objective (URL)</label>
+          <input name="objective" placeholder="https://raw.githubusercontent.com/username/repository/main/objective.md" value="<%= v.objective || '' %>" required />
+
+          <label>Procedure (URL)</label>
+          <input name="procedure" placeholder="https://raw.githubusercontent.com/username/repository/main/procedure.md" value="<%= v.procedure || '' %>" required />
+
+          <label>References (URL)</label>
+          <input name="references" placeholder="https://raw.githubusercontent.com/username/repository/main/references.md" value="<%= v.references || '' %>" required />
+
+          <p class="hint">All fields are <b>required</b> except the <b>ID</b>, which is generated automatically via UUID. All links must be valid URLs — GitHub fields must point to github.com, and issue links must contain <b>/issues</b>.</p>
+
+          <button type="submit">Upload Lab</button>
+        </form>
+
+        <a class="back" href="/">← View the JSON API (/)</a>
+  </div>
+</body>
+
+</html>

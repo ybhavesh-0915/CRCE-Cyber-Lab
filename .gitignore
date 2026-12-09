@@ -1,0 +1,47 @@
+# ---------------------------------------------------------------
+# CRCE Cyber Lab — repository-wide ignore rules
+# Frontend/ has its own .gitignore too; this file covers both halves.
+# ---------------------------------------------------------------
+
+# ---------- Dependencies ----------
+node_modules/
+
+# ---------- Build output ----------
+Frontend/out/
+Frontend/dist/
+Frontend/release/
+dist/
+release/
+
+# NOTE: Frontend/build/ is intentionally NOT ignored — electron-builder
+# needs those icons (icon.ico / icon.icns / icon.png) at packaging time.
+
+# ---------- Environment / secrets ----------
+# Never commit real credentials. Only the *.example templates are tracked.
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# ---------- SQLite runtime files ----------
+# labs.db is committed on purpose (sample catalog for the demo).
+# WAL/SHM files are recreated by SQLite on every run — never commit them.
+*.db-wal
+*.db-shm
+*.db-journal
+
+# ---------- Logs & caches ----------
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.eslintcache
+.vite/
+
+# ---------- OS / editor cruft ----------
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/

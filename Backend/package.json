@@ -1,0 +1,15 @@
+{
+  "name": "lab-backend",
+  "version": "1.0.0",
+  "description": "Lab JSON API + upload with basic auth popup and SQLite storage",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "cors": "^2.8.6",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2"
+  }
+}

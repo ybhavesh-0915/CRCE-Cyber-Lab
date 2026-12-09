@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delete Labs</title>
+  <%- include('partials/styles') %>
+</head>
+
+<body>
+  <div class="wrap">
+    <h1>🗑️ Delete Labs</h1>
+    <p class="sub">Click <b>Delete This Lab</b> on a card — the browser will ask for the <b>delete password</b> (Lab Delete Area) before removing it.</p>
+
+    <% if (msg) { %>
+      <div class="msg <%= ok ? 'ok' : 'err' %>">
+        <%= msg %>
+      </div>
+      <% } %>
+
+    <% if (!labs.length) { %>
+      <p class="sub">No labs yet — upload one from <a href="/upload">/upload</a> first.</p>
+    <% } %>
+
+    <div class="cards">
+      <% labs.forEach(function (lab) { %>
+        <div class="card">
+          <h3><%= lab.title %></h3>
+          <p class="meta"><b>ID:</b> <%= lab.id %></p>
+          <p class="meta"><b><%= lab.category %></b> · <%= lab.difficulty %> · <%= lab.created_at %></p>
+          <% if (lab.description) { %>
+            <p class="desc"><%= lab.description %></p>
+          <% } %>
+          <form method="POST" action="/delete/<%= lab.id %>" onsubmit="return confirm('Delete this lab permanently?');">
+            <button type="submit" class="danger">🗑️ Delete This Lab</button>
+          </form>
+        </div>
+      <% }); %>
+    </div>
+
+    <a class="back" href="/">← View the JSON API (/)</a>
+  </div>
+</body>
+
+</html>
